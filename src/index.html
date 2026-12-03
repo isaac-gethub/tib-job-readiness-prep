@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Job Readiness Prep · TIB Systems</title>
+<style>
+:root{--bg:#f4f6f9;--panel:#fff;--ink:#1c2430;--muted:#5b6678;--line:#dfe4ec;--navy:#1f3864;--blue:#0b5cad;--soft:#e8f1fc;--err:#b42318}
+@media (prefers-color-scheme:dark){:root{--bg:#11151b;--panel:#191f27;--ink:#e6eaf0;--muted:#9aa4b5;--line:#2a3340;--navy:#5aa2ef;--blue:#5aa2ef;--soft:#1c2a3b;--err:#f97066}}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:16px/1.55 Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#1f3864;color:#fff;padding:22px 16px 26px}
+header .in,main{max-width:960px;margin:0 auto}
+header small{display:block;opacity:.8;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+h1{margin:0 0 6px;font-size:28px;line-height:1.2}
+header p{margin:0;font-size:16px;opacity:.92;max-width:640px}
+main{padding:18px 16px 24px}
+.lead{margin:0 0 14px;color:var(--muted)}
+.nav{display:flex;gap:16px;margin:0 0 14px;font-size:15px}.nav a{color:#fff;text-decoration:none;opacity:.85;padding:4px 0}.nav a.on{opacity:1;border-bottom:2px solid #fff;font-weight:700}
+.start{display:block;text-decoration:none;color:inherit;background:var(--soft);border:2px solid var(--blue);border-radius:14px;padding:14px 16px;margin:0 0 16px}.start b{color:var(--navy);font-size:18px}
+.sign{background:var(--panel);border:2px solid var(--blue);border-radius:14px;padding:16px;margin:0 0 16px}
+.sign h2{margin:0 0 4px;font-size:19px;color:var(--navy)}
+.sign p{margin:0 0 8px;color:var(--muted);font-size:14px}
+.sign .row{display:grid;gap:8px;grid-template-columns:1fr}
+.sign label{display:block;font-size:13px;color:var(--muted);margin:0 0 3px}
+.sign input{width:100%;font:inherit;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;margin-top:10px}
+.btn.alt{background:var(--panel);color:var(--blue);border:2px solid var(--blue);margin-top:0;padding:8px 14px}
+.err{color:var(--err);margin:8px 0 0;font-size:14px}
+.who{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:10px 14px;margin:0 0 16px}
+.who b{color:var(--navy)}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column}
+.card .step{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin:0 0 4px}
+.card .tag{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;background:var(--navy);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;vertical-align:middle}
+.card h2{margin:0 0 8px;font-size:21px;color:var(--navy)}
+.card p{margin:0 0 10px}
+.card ul{margin:0 0 14px;padding-left:20px}
+.card li{margin:0 0 4px}
+.go{margin-top:auto;display:block;text-align:center;text-decoration:none;font-weight:700;font-size:17px;background:var(--blue);color:#fff;padding:13px 16px;border-radius:10px}
+.go:hover{filter:brightness(1.1)}
+.go.off{background:#8a94a6;pointer-events:none}
+.url{margin:8px 0 0;font-size:13px;color:var(--muted);text-align:center;word-break:break-all}
+.note{margin:18px 0 0;font-size:14px;color:var(--muted)}
+.admin{border-style:dashed;margin-top:14px}
+.hide{display:none!important}
+footer{max-width:960px;margin:0 auto;padding:0 16px 28px;font-size:13px;color:var(--muted)}
+@media (min-width:601px){h1{font-size:34px}header{padding:30px 24px 34px}main{padding:24px}footer{padding:0 24px 32px}.sign .row{grid-template-columns:1fr 1fr}}
+@media (min-width:880px){.grid{grid-template-columns:1fr 1fr;gap:18px}.card{padding:22px}}
+
+.card .ovb{align-self:flex-start;margin:0 0 10px;padding:8px 14px;border:2px solid var(--navy);background:var(--panel);color:var(--navy);border-radius:10px;font-weight:700;font-size:14px;cursor:pointer}
+.card .ovb:hover{background:var(--navy);color:#fff}
+#ovm{position:fixed;inset:0;background:rgba(15,30,56,.82);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:14px;overflow:auto}
+#ovm.open{display:flex}
+#ovm .box{background:var(--panel);color:var(--ink);border-radius:14px;max-width:780px;width:100%;padding:20px;margin:auto}
+#ovm h2{margin:0 0 4px;font-size:21px;color:var(--navy)}#ovm h3{margin:16px 0 6px;font-size:15px;color:var(--navy)}
+#ovm dl{margin:8px 0}#ovm dt{font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);margin-top:8px}#ovm dd{margin:2px 0 0}
+#ovm ul{padding-left:20px;margin:6px 0}#ovm li{margin:0 0 6px}
+#ovm .also{border-top:2px solid var(--line);margin-top:18px;padding-top:6px}
+#ovm .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+#ovm .cls{border:0;background:#475569;color:#fff;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer;flex:none}
+@media (max-width:600px){#ovm{padding:8px}#ovm .box{padding:14px}.card .ovb{align-self:stretch;text-align:center}}
+</style></head><body>
+<header><div class="in"><div class="nav"><a class="on" href="./">Home</a><a href="roadmap.html">Roadmap</a><a id="admnav" class="hide" href="admin.html">Admin</a></div><small>TIB Systems LLC</small><h1>Job Readiness Prep</h1><p>Tools to get you ready for the work and the interview: build your foundation, learn how SOX tests are performed, practise each test in an interactive lesson, then practise answering SAP controls interview questions.</p></div></header>
+<main>
+<section class="sign" id="sign"><h2>Sign in with your TIB account</h2><p>Use the email and password for your enrolled TIB account. You need to sign in to open the tools.</p>
+<div class="row"><div><label for="em">Email</label><input id="em" type="email" autocomplete="username"></div><div><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"></div></div>
+<button class="btn" id="go" type="button">Sign in</button><p class="err" id="err"></p></section>
+<div class="who hide" id="who"><span>Signed in as <b id="nm"></b></span><button class="btn alt" id="out" type="button">Sign out</button></div>
+<a class="start" href="roadmap.html"><b>Start here: your step-by-step Roadmap</b><br>Not sure what to do next? The Roadmap walks you through the tools in order, from first sign-in to interview ready.</a>
+<p class="lead">Start with the first, then work through the others in order. Use the same TIB email and password for all of them.</p>
+<div class="grid">
+<section class="card"><p class="step">Step 1 · Build your foundation</p><h2>Non-SAP Self Study Course</h2>
+<p>A five-day, self-guided prep block on the non-SAP topics every SOX tester needs, with practice files you can work along with.</p>
+<ul><li>Days 1 to 5, in order, at your own pace</li><li>Practice files to download and work with</li><li>Check your answers as you go</li></ul>
+<button type="button" class="ovb" data-ov="ns">Course overview</button>
+<a class="go off" data-open="3" href="https://tib-non-sap-self-study.vercel.app/">Sign in to open the Self Study Course</a></section>
+<section class="card"><p class="step">Step 2 · Learn the work</p><h2>SOX Test Procedure Reader</h2>
+<p>All 42 SOX test procedures, one test at a time, so you know what you will actually do on the job.</p>
+<ul><li>Plain-Words, Technical or Action List edition for every test</li><li>Listen to any test read aloud</li><li>Download the Action List as a Word document</li></ul>
+<button type="button" class="ovb" data-ov="rd">Course overview</button>
+<a class="go off" data-open="1" href="https://tib-sox-procedure-reader.vercel.app/#home">Sign in to open the Procedure Reader</a></section>
+<section class="card"><p class="step">Step 3 · Practise the work</p><h2>Interactive Test Lessons</h2>
+<p>One interactive lesson for each of the 42 SOX tests, so you practise doing the test before you do it for real.</p>
+<ul><li>Walk through the test, then do it on practice data</li><li>Write the finding and teach the test back</li><li>Pass an 8-question quiz and keep your scores</li></ul>
+<button type="button" class="ovb" data-ov="tl">Course overview</button>
+<a class="go off" data-open="4" href="https://tib-sox-procedure-int-lessons.vercel.app/">Sign in to open the Test Lessons</a></section>
+<section class="card"><p class="step">Step 4 · Prepare for the interview</p><h2>SAP Interview Question Bank</h2>
+<p>SAP controls interview questions with model answers, organised by topic.</p>
+<ul><li>Browse and search the questions</li><li>Follow the tutorial and review your answers</li><li>Practise an interview answer and download the manuals</li></ul>
+<button type="button" class="ovb" data-ov="qb">Course overview</button>
+<a class="go off" data-open="2" href="https://tib-sap-interview-question-bank.vercel.app/">Sign in to open the Question Bank</a></section>
+<section class="card"><p class="step">Step 5 · Test your interview knowledge</p><h2>Interview Bible Quiz</h2>
+<p>Read and listen to the Interview Bible, then test yourself with multiple-choice quizzes, week by week.</p>
+<ul><li>Reading material with audio you can play back</li><li>Daily quizzes, weekly reviews and a final exam</li><li>Retake any quiz and see your scores</li></ul>
+<button type="button" class="ovb" data-ov="ib">Course overview</button>
+<a class="go off" data-open="5" href="https://tib-interview-bible-quiz.vercel.app/#reading">Sign in to open the Interview Bible Quiz</a></section>
+<section class="card"><p class="step">Step 6 · Practise the interview in depth</p><h2>SAP Controls Practice</h2>
+<p>A self-guided practice course for the SAP controls interview, with simulated screens, hands-on exercises on practice data, and teach-back.</p>
+<ul><li>45 units over weeks 0 to 7</li><li>Practise on the Thornfield case data</li><li>Quiz every unit and read the user guide online</li></ul>
+<button type="button" class="ovb" data-ov="cp">Course overview</button>
+<a class="go off" data-open="6" href="https://tib-sap-controls-practice.vercel.app/">Sign in to open SAP Controls Practice</a></section>
+<section class="card"><p class="step">Step 7 · Go further (your choice of path)</p><h2>Advanced Controls Skills</h2>
+<p>Once the basics are done, choose the areas you want to go deeper in: SAP security and GRC, ITGC testing, application controls, standards, data skills and soft skills.</p>
+<ul><li>46 units in 9 tracks. Pick the tracks you want</li><li>Hands-on practice files, teach-back and quizzes</li><li>Includes SAP GRC tool concepts and S/4HANA and RISE security</li></ul>
+<button type="button" class="ovb" data-ov="ac">Course overview</button>
+<a class="go off" data-open="7" href="https://tib-advanced-controls-skills.vercel.app/">Sign in to open Advanced Controls Skills</a></section>
+<section class="card"><p class="step">Step 8 · Security, GRC and Fiori path (optional)</p><h2>SAP Security, GRC and Fiori Practice</h2>
+<p>For trainees aiming at SAP security, GRC or Fiori roles. Interview practice for Senior and Lead roles, plus a support track for junior and intermediate consultants.</p>
+<ul><li>Three levels: Junior (45 units), Senior (45) and Lead (9)</li><li>Junior covers daily support, troubleshooting and on-call work</li><li>Simulated screens, teach-back and quizzes in every unit</li></ul>
+<button type="button" class="ovb" data-ov="sg">Course overview</button>
+<a class="go off" data-open="8" href="https://tib-sap-security-practice.vercel.app/">Sign in to open Security, GRC and Fiori Practice</a></section>
+<section class="card"><p class="step">Step 9 · Live lab with an instructor (optional)</p><h2>GRC, Security, Fiori and S/4HANA Operational Support Role Training</h2>
+<p>The companion to your live lab classes on a real SAP system. Two stand-alone modules, Junior and Senior, where you do the work and your instructor signs it off.</p>
+<ul><li>Junior has 32 lessons and Senior has 17, each with Prepare, Demo, Guided, Solo, Check and Sign-off</li><li>Lab notebook, evidence uploads, live class join links and a final capstone</li><li>Your instructor enrols you in a module before you can open it</li></ul>
+<button type="button" class="ovb" data-ov="ops">Course overview</button>
+<a class="go off" data-open="9" href="https://tib-ops-support-training.vercel.app/">Sign in to open the Operational Support Training</a></section>
+<section class="card"><p class="step">Step 10 · On-the-job training (optional)<span class="tag">SUPPORT_ROLE</span></p><h2>30-Day SAP GRC, Security and Fiori Training App</h2>
+<p>A 30-day, hands-on starter for the support role: daily tasks on DEV and QAS systems with safety gates, working under a trainer's guidance.</p>
+<ul><li>5 weeks and 30 days of daily SAP tasks</li><li>Navigation paths and verification checks for every task</li><li>Quizzes and trainer sign-off</li></ul>
+<button type="button" class="ovb" data-ov="d30">Course overview</button>
+<a class="go off" data-open="10" href="https://kimi-sec-grc-jnr-training-app.vercel.app/">Sign in to open the 30-Day Training App</a></section>
+<section class="card"><p class="step">Step 11 · 90-day runbook, Junior Controls (optional)</p><h2>90-Day Junior Controls Training App</h2>
+<p>A 90-day runbook for junior controls staff working on a live SAP system, one day at a time.</p>
+<ul><li>Daily steps with SAP navigation</li><li>Verification checks and quizzes</li><li>Mentor sign-off</li></ul>
+<button type="button" class="ovb" data-ov="jc">Course overview</button>
+<a class="go off" data-open="11" href="https://kimicontrolsjnr-trainingapp.vercel.app/">Sign in to open the Junior Controls Training App</a></section>
+<section class="card"><p class="step">Step 12 · 90-day runbooks, Security (optional)</p><h2>90-Day Junior Security Consultant and Leadership Runbooks</h2>
+<p>Two 90-day runbooks in one app. Switch between them at the top of the page. Your mentor signs off each day.</p>
+<ul><li>Junior Security Consultant: daily activities plus step-by-step SAP navigation with sample screens</li><li>Leadership: daily runbook, where-to-look guides, appendices and glossary</li><li>Tick your checklist and your progress is saved</li></ul>
+<button type="button" class="ovb" data-ov="sec">Course overview</button>
+<a class="go off" data-open="12" href="https://kimi-security-grc-lead-jnr-mods.vercel.app/">Sign in to open the 90-Day Runbooks</a></section>
+<section class="card"><p class="step">Step 13 · 90-day runbook, Controls Lead (optional)</p><h2>90-Day Controls Lead Training App</h2>
+<p>A 90-day runbook for the Controls Lead role on a live SAP landscape, with a mentor signing off your work.</p>
+<ul><li>Daily checklists and SAP transaction navigation</li><li>Self-verification and quizzes</li><li>Mentor sign-off</li></ul>
+<button type="button" class="ovb" data-ov="cl">Course overview</button>
+<a class="go off" data-open="13" href="https://kimicontrolslead-trainingapp.vercel.app/">Sign in to open the Controls Lead Training App</a></section>
+<section class="card"><p class="step">Step 14 · 90-day runbook, Security Lead (optional)</p><h2>90-Day Security Lead Training App</h2>
+<p>A 90-day SAP security runbook for the GRC, Security and Fiori support lead, one day at a time.</p>
+<ul><li>Daily checklists and transaction codes</li><li>Verification steps and quizzes</li><li>Mentor sign-off</li></ul>
+<button type="button" class="ovb" data-ov="sl">Course overview</button>
+<a class="go off" data-open="14" href="https://kimi-sec-grclead-trainingapp.vercel.app/">Sign in to open the Security Lead Training App</a></section>
+<section class="card"><p class="step">Step 15 · Job training package (recommended)</p><h2>Thirty Days Hands-On Reader and Job Training Toolkit</h2>
+<p>The thirty-day course as one screen per day, with a job-training Toolkit and a nine-stage roadmap in its Help menu. Open it to see the live job postings first, then sign in.</p>
+<ul><li>Prerequisite notes, lab steps, quiz and interview questions every day</li><li>Job-ad matcher, mock interview, fifteen support tickets, résumé kit and stories</li><li>Proof pack and an instructor-issued certificate</li></ul>
+<button type="button" class="ovb" data-ov="rdr">Course overview</button>
+<a class="go off" data-open="15" href="https://security-tickets-30-days-reader.vercel.app/">Sign in to open the Thirty Days Reader</a></section>
+<section class="card"><p class="step">Step 16 · Close the gaps (optional)</p><h2>S/4HANA Security Add-On Modules</h2>
+<p>Four short modules for skills job adverts ask for that the thirty days do not teach. Take only the modules your job-ad matcher results point to.</p>
+<ul><li>ECC to S/4HANA migration, BW/4HANA authorizations</li><li>SAP BusinessObjects security, FUE and licensing basics</li><li>Terms, interview questions and a quiz in each module</li></ul>
+<button type="button" class="ovb" data-ov="adn">Course overview</button>
+<a class="go off" data-open="16" href="https://s4hana-security-tickets-30days-read.vercel.app/">Sign in to open the S/4HANA Security Add-On</a></section>
+<section class="card"><p class="step">Step 17 · SOX tester crash course (optional)</p><h2>SOX Tester Crash Course</h2>
+<p>A crash course in the SAP SOX and IT general controls (ITGC) tester role for Consultants and Lead Consultants, built around two live hands-on projects.</p>
+<ul><li>Course menu of PDFs, presentations and spreadsheets</li><li>Two live projects with graded deliverables</li><li>Study-first reading before the course starts</li></ul>
+<button type="button" class="ovb" data-ov="sox">Course overview</button>
+<a class="go off" data-open="17" href="https://tib-sox-tester-crash-course.vercel.app/">Sign in to open the SOX Tester Crash Course</a></section>
+<section class="card"><p class="step">Step 18 · SOX tester course, 25 days (optional)</p><h2>SOX Tester Reader Package</h2>
+<p>The 25-day SOX and ITGC tester course on the Reader platform: one screen for each day, two practice companies, seven instructor gates and a certificate. It is built to replace the Crash Course after a pilot.</p>
+<ul><li>Prerequisite notes, steps, quiz and interview practice every day</li><li>Thornfield and Northbridge labs, a capstone and a final review</li><li>Toolkit, teach-back uploads, proof pack and certificate</li></ul>
+<button type="button" class="ovb" data-ov="sxr">Course overview</button>
+<a class="go off" data-open="18" href="https://tib-sox-tester-reader-package.vercel.app/">Sign in to open the SOX Tester Reader Package</a></section>
+</div>
+<p class="note">Each tool may ask you to sign in again with the same email and password. Forgotten your password? Use the reset link on the Question Bank sign-in page.</p>
+</main>
+<footer>© TIB Systems LLC — course material for enrolled trainees only</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+var sb=supabase.createClient('https://blfgwysgekfqhcafofhe.supabase.co','sb_publishable_ThLetpd4hj49fjce-kXoFA_v4ghwIqV');
+var $=function(i){return document.getElementById(i)};
+var LBL={1:'Open the Procedure Reader',2:'Open the Question Bank',3:'Open the Self Study Course',4:'Open the Test Lessons',5:'Open the Interview Bible Quiz',6:'Open SAP Controls Practice',7:'Open Advanced Controls Skills',8:'Open Security, GRC and Fiori Practice',9:'Open the Operational Support Training',10:'Open the 30-Day Training App',11:'Open the Junior Controls Training App',12:'Open the 90-Day Runbooks',13:'Open the Controls Lead Training App',14:'Open the Security Lead Training App',15:'Open the Thirty Days Reader',16:'Open the S/4HANA Security Add-On',17:'Open the SOX Tester Crash Course',18:'Open the SOX Tester Reader Package'},OFF={1:'Sign in to open the Procedure Reader',2:'Sign in to open the Question Bank',3:'Sign in to open the Self Study Course',4:'Sign in to open the Test Lessons',5:'Sign in to open the Interview Bible Quiz',6:'Sign in to open SAP Controls Practice',7:'Sign in to open Advanced Controls Skills',8:'Sign in to open Security, GRC and Fiori Practice',9:'Sign in to open the Operational Support Training',10:'Sign in to open the 30-Day Training App',11:'Sign in to open the Junior Controls Training App',12:'Sign in to open the 90-Day Runbooks',13:'Sign in to open the Controls Lead Training App',14:'Sign in to open the Security Lead Training App',15:'Sign in to open the Thirty Days Reader',16:'Sign in to open the S/4HANA Security Add-On',17:'Sign in to open the SOX Tester Crash Course',18:'Sign in to open the SOX Tester Reader Package'};
+[].forEach.call(document.querySelectorAll('a[data-open]'),function(a){var u=document.createElement('p');u.className='url';u.textContent=a.getAttribute('href').replace(/^https?:\/\//,'').replace(/\/(#.*)?$/,'');a.parentNode.appendChild(u)});
+function links(on){[].forEach.call(document.querySelectorAll('a[data-open]'),function(a){var k=a.getAttribute('data-open');a.classList.toggle('off',!on);a.textContent=on?LBL[k]:OFF[k]})}
+async function state(){
+  var s=await sb.auth.getSession(),ses=s.data&&s.data.session;
+  $('sign').classList.toggle('hide',!!ses);$('who').classList.toggle('hide',!ses);links(!!ses);
+  $('admnav').classList.add('hide');try{localStorage.setItem('jr_admin','0')}catch(e){}
+  if(!ses)return;
+  var n=ses.user.email;
+  try{var p=await sb.from('user_profiles').select('full_name').eq('user_id',ses.user.id).maybeSingle();if(p.data&&p.data.full_name)n=p.data.full_name}catch(e){}
+  $('nm').textContent=n;
+  try{var r=await sb.rpc('is_tib_admin');if(r.data===true){$('admnav').classList.remove('hide');try{localStorage.setItem('jr_admin','1')}catch(e){}}}catch(e){}
+  if(!sessionStorage.getItem('jr_logged')){sessionStorage.setItem('jr_logged','1');try{sb.from('app_visit_log').insert({app:'job-readiness-home',page:'home',event:'view'}).then(function(){},function(){})}catch(e){}}}
+$('go').onclick=async function(){$('err').textContent='';var r=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(r.error){$('err').textContent='Sign-in failed. Check your email and password.';return}$('pw').value='';state()};
+$('pw').addEventListener('keydown',function(e){if(e.key==='Enter')$('go').click()});
+$('out').onclick=async function(){await sb.auth.signOut();sessionStorage.removeItem('jr_logged');state()};
+state();
+})();
+</script>
+<div id="ovm" role="dialog" aria-modal="true" aria-label="Course overview"><div class="box" id="ovb"></div></div>
+<script>
+(function(){var C=supabase.createClient('https://blfgwysgekfqhcafofhe.supabase.co','sb_publishable_ThLetpd4hj49fjce-kXoFA_v4ghwIqV',{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}}),CACHE={};
+function E(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function prof(p,h){var o='<h'+h+'>'+E(p.title)+'</h'+h+'><dl><dt>Who it is for</dt><dd>'+E(p.audience)+'</dd><dt>Format</dt><dd>'+E(p.format)+'</dd><dt>How you are assessed</dt><dd>'+E(p.assurance)+'</dd></dl><h3>About the course</h3><p>'+E(p.desc)+'</p><h3>What you will cover</h3><ul>';
+ p.outline.forEach(function(x){o+='<li><b>'+E(x[0])+'</b>'+(x[1]?': '+E(x[1]):'')+'</li>'});return o+'</ul>'}
+function paint(d){var h='<div class="top"><div>'+prof(d.main,2)+'</div><button class="cls" id="ovx" type="button">Close ✕</button></div>';
+ if(d.also)h+='<div class="also"><p style="font-size:12px;color:var(--muted);margin:8px 0 0">The course behind this one</p>'+prof(d.also,3)+'</div>';
+ $b.innerHTML=h;document.getElementById('ovx').onclick=shut;$b.scrollTop=0}
+var $m=document.getElementById('ovm'),$b=document.getElementById('ovb');
+function shut(){$m.classList.remove('open')}
+async function show(k){$m.classList.add('open');if(CACHE[k]){paint(CACHE[k]);return}
+ $b.innerHTML='<div class="top"><p>Loading the course overview…</p><button class="cls" id="ovx" type="button">Close ✕</button></div>';document.getElementById('ovx').onclick=shut;
+ var r=await C.from('course_overviews').select('data').eq('key',k).maybeSingle();
+ if(r.error||!r.data){$b.innerHTML='<div class="top"><p>The overview could not be loaded. Please try again.</p><button class="cls" id="ovx" type="button">Close ✕</button></div>';document.getElementById('ovx').onclick=shut;return}
+ CACHE[k]=r.data.data;paint(CACHE[k])}
+document.querySelectorAll('.ovb').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-ov'))})});
+$m.addEventListener('click',function(e){if(e.target.id==='ovm')shut()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
+})();
+</script>
+</body></html>

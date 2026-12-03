@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin · Job Readiness Prep · TIB Systems</title>
+<style>
+:root{--bg:#f4f6f9;--panel:#fff;--ink:#1c2430;--muted:#5b6678;--line:#dfe4ec;--navy:#1f3864;--blue:#0b5cad;--soft:#e8f1fc;--err:#b42318;--ok:#157347}
+@media (prefers-color-scheme:dark){:root{--bg:#11151b;--panel:#191f27;--ink:#e6eaf0;--muted:#9aa4b5;--line:#2a3340;--navy:#5aa2ef;--blue:#5aa2ef;--soft:#1c2a3b;--err:#f97066;--ok:#4cc38a}}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:16px/1.55 Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#1f3864;color:#fff;padding:18px 16px 24px}
+header .in,main,footer{max-width:820px;margin:0 auto}
+.nav{display:flex;gap:16px;margin:0 0 14px;font-size:15px}.nav a{color:#fff;text-decoration:none;opacity:.85;padding:4px 0}.nav a.on{opacity:1;border-bottom:2px solid #fff;font-weight:700}
+h1{margin:0 0 6px;font-size:27px;line-height:1.2}header p{margin:0;opacity:.92}
+main{padding:18px 16px 24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 14px}
+.card .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin:0 0 4px}
+.card h2{margin:0 0 8px;font-size:21px;color:var(--navy)}.card p{margin:0 0 10px}
+.go,.btn{display:block;text-align:center;text-decoration:none;font:inherit;font-weight:700;font-size:17px;background:var(--blue);color:#fff;padding:13px 16px;border:0;border-radius:10px;margin:10px 0 0;cursor:pointer;width:100%}
+.btn.two,.go.two{background:var(--panel);color:var(--blue);border:2px solid var(--blue)}
+.up{border-top:1px solid var(--line);margin-top:14px;padding-top:10px;font-size:14px;color:var(--muted)}
+.up label{display:block;margin:8px 0 3px}.up input{width:100%;font:inherit;color:var(--ink)}
+.msg{margin:10px 0 0;font-size:14px}.msg.e{color:var(--err)}.msg.o{color:var(--ok)}
+.hide{display:none!important}
+footer{padding:0 16px 28px;font-size:13px;color:var(--muted)}
+@media (min-width:601px){h1{font-size:33px}header{padding:22px 24px 30px}main{padding:24px}footer{padding:0 24px 32px}.go,.btn{display:inline-block;width:auto;margin-right:8px}}
+</style></head><body>
+<header><div class="in"><div class="nav"><a href="./">Home</a><a href="roadmap.html">Roadmap</a><a class="on" href="admin.html">Admin</a></div><small style="display:block;opacity:.8;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px">TIB Systems LLC · Job Readiness Prep</small><h1>Admin</h1><p>Administrator tools and documentation.</p></div></header>
+<main>
+<div class="card" id="gate"><h2>Checking your access</h2><p id="gm">One moment.</p><a class="go hide" id="gl" href="./">Go to the home page to sign in</a></div>
+<div id="ad" class="hide">
+<section class="card"><p class="k">Administrators only</p><h2>Trainee Activity</h2>
+<p>See who signed in each day, how many times, and which tests they opened.</p>
+<a class="go" href="https://tib-trainee-activity.vercel.app/">Open Trainee Activity</a></section>
+<section class="card"><p class="k">Administrators only</p><h2>Portfolio Documentation</h2>
+<p>The TIB SAP Training Portfolio document: all twenty courses, how they fit together, and the Job Readiness Roadmap. Read it online as a PDF, or download the Word file.</p>
+<button class="btn" id="vw" type="button">Read online (PDF)</button><button class="btn two" id="dl" type="button">Download Word (.docx)</button>
+<p class="msg" id="pm"></p>
+<div class="up"><b>Update the document</b><br>Choose a new file to replace the current one. Only administrators can do this.
+<label for="fp">PDF file</label><input id="fp" type="file" accept=".pdf,application/pdf">
+<label for="fd">Word file</label><input id="fd" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+<button class="btn two" id="ub" type="button">Upload selected files</button></div></section>
+</div>
+</main>
+<footer>© TIB Systems LLC — course material for enrolled trainees only</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+var sb=supabase.createClient('https://blfgwysgekfqhcafofhe.supabase.co','sb_publishable_ThLetpd4hj49fjce-kXoFA_v4ghwIqV');
+var $=function(i){return document.getElementById(i)},B='jr-admin-docs',P={pdf:'portfolio/TIB_SAP_Training_Portfolio_Documentation.pdf',docx:'portfolio/TIB_SAP_Training_Portfolio_Documentation.docx'};
+function say(t,c){var m=$('pm');m.textContent=t;m.className='msg '+(c||'')}
+async function init(){
+  var s=await sb.auth.getSession(),ses=s.data&&s.data.session;
+  if(!ses){$('gm').textContent='Please sign in on the home page first, then come back to Admin.';$('gl').classList.remove('hide');return}
+  var r=await sb.rpc('is_tib_admin');
+  if(r.data!==true){$('gm').textContent='This page is for administrators only.';$('gl').classList.remove('hide');return}
+  $('gate').classList.add('hide');$('ad').classList.remove('hide')}
+async function url(k,dl){var o=dl?{download:'TIB_SAP_Training_Portfolio_Documentation.docx'}:undefined;var r=await sb.storage.from(B).createSignedUrl(P[k],300,o);return r.error?null:r.data.signedUrl}
+$('vw').onclick=async function(){say('');var w=window.open('','_blank');var u=await url('pdf');if(!u){if(w)w.close();say('The PDF has not been uploaded yet. Use Update the document below.','e');return}if(w)w.location=u;else location=u};
+$('dl').onclick=async function(){say('');var u=await url('docx',true);if(!u){say('The Word file has not been uploaded yet. Use Update the document below.','e');return}location=u};
+$('ub').onclick=async function(){say('');var n=0,f={pdf:$('fp').files[0],docx:$('fd').files[0]};
+  if(!f.pdf&&!f.docx){say('Choose at least one file first.','e');return}
+  for(var k in f){if(!f[k])continue;var r=await sb.storage.from(B).upload(P[k],f[k],{upsert:true,contentType:k==='pdf'?'application/pdf':'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+    if(r.error){say('Upload failed: '+r.error.message,'e');return}n++}
+  $('fp').value='';$('fd').value='';say(n+' file'+(n>1?'s':'')+' uploaded.','o')};
+init();
+})();
+</script>
+</body></html>
